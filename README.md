@@ -25,6 +25,15 @@ npm run dev
 
 Open the address it prints (usually http://localhost:5173). To open it on your phone, run `npm run dev -- --host` and visit the network address it prints, on the same Wi-Fi.
 
+## Run it like a real app on a laptop
+
+After `npm run dev` is running, open it in its own phone-sized window with no browser bars:
+
+- **Windows** (Command Prompt): `start chrome --app=http://localhost:5173 --window-size=430,932`
+- **Mac** (Terminal): `open -na "Google Chrome" --args --app=http://localhost:5173 --window-size=430,932`
+
+Or install it: open http://localhost:5173 in Chrome or Edge → install icon at the right of the address bar (or menu → **Cast, save and share → Install page as app**). It gets its own window, icon and taskbar/Dock entry.
+
 ## Deploy to GitHub Pages
 
 1. Push this folder to a GitHub repository, on the `main` branch.

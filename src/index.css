@@ -18,9 +18,15 @@ html, body { height: 100%; }
 body { background: #1A1D24; display: flex; align-items: center; justify-content: center; font-family: Inter, system-ui, sans-serif; }
 #root { display: flex; align-items: center; justify-content: center; }
 @media (min-width: 500px) { .st { border-radius: 36px; box-shadow: 0 30px 80px rgba(0,0,0,.5); } }
-/* On a real phone the phone's own status bar shows, so hide the mock one */
-@media (max-width: 499px), (display-mode: standalone) {
+/* On a real phone (touch screen) the phone's own status bar shows, so hide the mock one.
+   On a laptop the app window keeps the mock status bar, so it looks like a phone app. */
+@media (max-width: 499px) and (pointer: coarse), (display-mode: standalone) and (pointer: coarse) {
   .fake-sb { display: none !important; }
   .st { width: 100vw !important; height: 100dvh !important; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  body { background: #0B0D12; }
+}
+/* Laptop app window about phone-sized: fill the window edge to edge */
+@media (max-width: 499px) and (pointer: fine) {
+  .st { width: 100vw !important; height: 100dvh !important; border-radius: 0 !important; }
   body { background: #0B0D12; }
 }
