@@ -27,6 +27,9 @@ Open the address it prints (usually http://localhost:5173). To open it on your p
 
 ## Run it like a real app on a laptop
 
+**Windows, easiest:** double-click `Start-Steady.bat`. It installs on first run, starts the app and opens it in a phone-sized window. Keep the black window open while you use it.
+
+
 After `npm run dev` is running, open it in its own phone-sized window with no browser bars:
 
 - **Windows** (Command Prompt): `start chrome --app=http://localhost:5173 --window-size=430,932`
