@@ -62,6 +62,6 @@ tests/flow.py    automated demo flow
 
 ## Publishing
 
-Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The build fails if any text colour drops below WCAG AA.
+Every push to `main` builds the app and publishes it to the `gh-pages` branch, which GitHub Pages serves (`.github/workflows/deploy.yml`). The build fails if any text colour drops below WCAG AA.
 
 Version 1 is kept on the `v1` branch.
