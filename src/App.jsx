@@ -9,8 +9,10 @@ import Option from './screens/Option.jsx';
 import Order from './screens/Order.jsx';
 import Positions from './screens/Positions.jsx';
 import Health from './screens/Health.jsx';
+import Sip from './screens/Sip.jsx';
+import Alerts from './screens/Alerts.jsx';
 
-const SCREENS = { home: Home, watch: Watchlist, stock: Stock, trade: Trade, option: Option, order: Order, positions: Positions, health: Health };
+const SCREENS = { home: Home, watch: Watchlist, stock: Stock, trade: Trade, option: Option, order: Order, positions: Positions, health: Health, sip: Sip, alerts: Alerts };
 const TAB_ROOTS = ['home', 'watch', 'positions', 'health'];
 
 function Shell() {

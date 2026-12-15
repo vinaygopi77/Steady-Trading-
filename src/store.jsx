@@ -23,6 +23,8 @@ export function AppProvider({ children }) {
   ]);
   const [orders, setOrders] = useState([]);
   const [limits, setLimits] = useState({ maxPct: 10, lossLimit: 2000, cool: true, expiry: true });
+  const [sips, setSips] = useState([{ id: 's1', symbol: 'NIFTYBEES', amount: 2000, day: 5, active: true }]);
+  const [alerts, setAlerts] = useState([{ id: 'a1', symbol: 'INFY', dir: 'above', price: 1600, fired: false }]);
   const [stack, setStack] = useState([{ name: 'home' }]);
   const [dir, setDir] = useState('push');
   const [sheet, setSheet] = useState(null);
@@ -40,6 +42,15 @@ export function AppProvider({ children }) {
     return () => { clearTimeout(t0); clearInterval(iv); };
   }, [degraded]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // price alerts: fire once when the live price crosses the target
+  useEffect(() => {
+    const hit = alerts.filter((a) => !a.fired && (a.dir === 'above' ? prices[a.symbol] >= a.price : prices[a.symbol] <= a.price));
+    if (!hit.length) return;
+    setAlerts((list) => list.map((a) => (hit.some((h) => h.id === a.id) ? { ...a, fired: true } : a)));
+    const a = hit[0];
+    notify(`Alert: ${a.symbol} is ${a.dir} ${inr(a.price)} (now ${inr(prices[a.symbol])})`);
+  }, [prices]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -121,7 +132,16 @@ export function AppProvider({ children }) {
     notify(closing.length > 1 ? `${closing.length} exit orders sent. All positions closed.` : `Exited ${closing[0]?.symbol} at market`);
   };
 
+  const addMoney = (amt) => { setFunds((f) => f + amt); notify(`${inr(amt, 0)} added via UPI. Ready to trade.`); };
+  const withdraw = (amt) => { setFunds((f) => f - amt); notify(`${inr(amt, 0)} withdrawal requested. Reaches HDFC ••4821 by tomorrow.`); };
+  const addSip = (sip) => { setSips((l) => [{ ...sip, id: 's' + Date.now(), active: true }, ...l]); notify(`SIP started: ${inr(sip.amount, 0)} in ${sip.symbol} every month`); };
+  const toggleSip = (id) => setSips((l) => l.map((x) => (x.id === id ? { ...x, active: !x.active } : x)));
+  const removeSip = (id) => { setSips((l) => l.filter((x) => x.id !== id)); notify('SIP cancelled'); };
+  const addAlert = (a) => { setAlerts((l) => [{ ...a, id: 'a' + Date.now(), fired: false }, ...l]); notify(`Alert set: ${a.symbol} ${a.dir} ${inr(a.price)}`); };
+  const removeAlert = (id) => setAlerts((l) => l.filter((x) => x.id !== id));
+
   const value = {
+    sips, alerts, addMoney, withdraw, addSip, toggleSip, removeSip, addAlert, removeAlert,
     prices, prevTick, loading, theme, setTheme: setThemeState, degraded, setDegraded, funds, holdings, positions, orders, limits, setLimits,
     stack, dir, nav, sheet, setSheet, toast, notify, placeOrder, cancelOrder, exitPositions,
     toggleDegraded: () => { setDegraded((d) => !d); notify(degraded ? 'All systems normal again' : 'Demo: market-open outage simulated'); },
