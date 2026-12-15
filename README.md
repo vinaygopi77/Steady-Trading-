@@ -1,57 +1,67 @@
-# Steady: a calmer trading app (prototype)
+# Steady — a calmer trading app (v2)
 
-A working UX prototype of a mobile trading app, built from research into user complaints about Groww, Zerodha Kite and Dhan.
+A working prototype of a mobile stock and F&O trading app, designed around the problems users report most in Indian trading apps such as Groww, Zerodha Kite and Dhan: outages at market open, not knowing whether an order went through, hidden charges, and F&O losses.
 
-**All data is sample data. Nothing connects to a real broker.**
+**Live app:** https://vinaygopi77.github.io/Steady-Trading-/
+**All data is simulated. Nothing connects to a real broker.**
 
-## What it shows
+| Dark | | | Light | |
+|---|---|---|---|---|
+| ![Home](docs/screens/Dark-01-home.jpg) | ![Buy with charges](docs/screens/Dark-04-buy.jpg) | ![Option risk ticket](docs/screens/Dark-08-option-confirmed.jpg) | ![Home light](docs/screens/Light-01-home.jpg) | ![Trading health](docs/screens/Light-11-health.jpg) |
 
-- **Live system status:** tap the status pill to simulate a market-open outage (degraded mode).
-- **Charges before Buy:** STT, stamp duty, exchange fees and GST recalculate as you change quantity or order type.
-- **Order tracker:** placed → funds checked → received by NSE → filled, with times and an exchange order ID.
-- **Option risk ticket:** max loss, breakeven, payoff, time decay and share of funds; above your limit you must confirm.
-- **Positions:** exit one or exit all, with a confirmation sheet.
-- **Trading health:** daily loss limit, max per trade, cool-off, expiry-day reminder.
-- **Dark and light mode:** the sun/moon button on Home, or Trading health → Appearance.
+## What it does
 
-## Run it locally
+- **Live market feel:** prices tick every 1.5s and flash green or red; charts, P&L and portfolio value update live.
+- **Charges before you buy or sell:** STT, stamp duty, exchange fees, GST and DP charge, recalculated as you change quantity, product or order type.
+- **Order tracker:** placed → funds checked → received by NSE → filled, with times and an exchange order ID. Cancel while it's open.
+- **Option risk ticket:** max loss, breakeven, payoff, time decay and share of funds. Above your own limit, you confirm before Buy unlocks.
+- **Positions:** exit one or all, from a bottom sheet you can drag down to close.
+- **Degraded mode:** tap the status pill to simulate a market-open outage; the app says what is delayed and what still works.
+- **Trading health:** monthly F&O results, daily loss limit, max per trade, cool-off and expiry-day reminders.
+- **Dark and light themes**, remembered between visits. Installable as an app on phones and laptops.
 
-You need Node.js 18 or newer.
+## Design system
+
+Typography, colour and spacing come from one token set in [`design-system/`](design-system/README.md), reusable in any project:
+
+- **Type:** Inter only, a 6-step scale (34 / 24 / 18 / 15 / 13 / 11), every line height on the 4pt grid, tabular figures for prices.
+- **Colour:** 60-30-10 (background / surfaces / one indigo accent). Gain and loss matched in brightness and always paired with ▲▼ and +/−. Every text colour passes WCAG AA (4.5:1) in both themes, checked by `npm run check:contrast`.
+- **Spacing:** 4-point grid, 20px screen edges, 16px card padding, 44px minimum touch targets.
+
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the address it prints (usually http://localhost:5173). To open it on your phone, run `npm run dev -- --host` and visit the network address it prints, on the same Wi-Fi.
+Open http://localhost:5173. On Windows you can also double-click `Start-Steady.bat`.
 
-## Run it like a real app on a laptop
-
-**Windows, easiest:** double-click `Start-Steady.bat`. It installs on first run, starts the app and opens it in a phone-sized window. Keep the black window open while you use it.
-
-
-After `npm run dev` is running, open it in its own phone-sized window with no browser bars:
-
-- **Windows** (Command Prompt): `start chrome --app=http://localhost:5173 --window-size=430,932`
-- **Mac** (Terminal): `open -na "Google Chrome" --args --app=http://localhost:5173 --window-size=430,932`
-
-Or install it: open http://localhost:5173 in Chrome or Edge → install icon at the right of the address bar (or menu → **Cast, save and share → Install page as app**). It gets its own window, icon and taskbar/Dock entry.
-
-## Deploy to GitHub Pages
-
-1. Push this folder to a GitHub repository, on the `main` branch.
-2. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Run the workflow from the **Actions** tab (**Deploy to GitHub Pages → Run workflow**). The live link appears in the run and under Settings → Pages.
-
-GitHub Pages works on public repos, or private repos on a paid plan. Alternatively run `npm run build` and drag the `dist` folder onto Netlify Drop (app.netlify.com/drop).
-
-## Install on a phone
-
-Open the hosted link in Safari (iPhone) → Share → **Add to Home Screen**, or Chrome (Android) → menu → **Install app**. It opens full-screen with its own icon.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start the app locally |
+| `npm run build` | Production build into `dist/` |
+| `npm run tokens` | Regenerate `design-system/tokens.css` from `tokens.json` |
+| `npm run check:contrast` | WCAG contrast check of every text colour, both themes |
+| `npm run test:flow` | End-to-end demo flow + screenshots (needs Python Playwright and a running preview) |
 
 ## Project structure
 
-- `src/App.jsx` — the whole app: screens, state, live price simulation and theme tokens
-- `src/index.css` — base styles and animations
-- `scripts/make-icons.mjs` — draws the app icons at build time
-- `vite.config.js` — Vite + React config (relative base path, so it works on GitHub Pages)
+```
+design-system/   tokens.json → tokens.css, contrast checker (reusable)
+src/
+  App.jsx        app shell: status bar, screen stack with transitions, tab bar
+  store.jsx      app state: prices, holdings, orders, positions, limits, theme
+  market/        simulated price feed, chart series, charges; Indian number formats
+  components/    Icon, StatusBar, TopBar, Price (live flash), LineChart, Toggle,
+                 Segmented, Stepper, Sheet, Toast, TabBar
+  screens/       Home, Watchlist, Stock, Trade, Option, Order, Positions, Health
+  styles/        base.css — layout, typography and component styles (tokens only)
+tests/flow.py    automated demo flow
+```
+
+## Publishing
+
+Every push to `main` builds and deploys to GitHub Pages (`.github/workflows/deploy.yml`). The build fails if any text colour drops below WCAG AA.
+
+Version 1 is kept on the `v1` branch.

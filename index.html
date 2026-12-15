@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B0D12">
+<meta name="theme-color" content="#0A0C11">
 <title>Steady</title>
-<meta name="claude:search" content="Steady is an interactive prototype of a calm mobile stock and options trading app with sample data. You can browse holdings, place a buy order with all charges shown, track the order step by step, see an option's maximum loss before buying, exit positions and switch dark or light mode. It looks like a dark fintech phone app similar to Indian broker apps such as Groww or Zerodha Kite.">
+<meta name="description" content="Steady: a calmer trading app prototype. Live sample prices, charges before you buy, an order tracker and risk-first option tickets.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -13,8 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Steady">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('steady-theme')||'dark'}catch(e){}</script>
 </head>
 <body>
 <div id="root"></div>
