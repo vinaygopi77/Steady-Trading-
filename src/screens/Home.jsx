@@ -26,10 +26,10 @@ export default function Home() {
       <div className="scroll stack g6">
         <header className="row between" style={{ paddingTop: 8 }}>
           <div className="row g3">
-            <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: 'var(--accent-soft)', color: 'var(--accent-text)', display: 'grid', placeItems: 'center', font: 'var(--t-label)', fontWeight: 700 }}>RK</div>
+            <div aria-hidden="true" style={{ width: 44, height: 44, borderRadius: 22, background: 'var(--accent-soft)', color: 'var(--accent-text)', display: 'grid', placeItems: 'center', font: 'var(--t-label)', fontWeight: 700 }}>AM</div>
             <div>
               <p className="t-label c-3">Good morning</p>
-              <p className="t-headline">Ravi Kumar</p>
+              <p className="t-headline">Arjun Mehta</p>
             </div>
           </div>
           <div className="row g2">

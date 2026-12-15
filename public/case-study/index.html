@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steady · UX case study</title>
+<meta name="description" content="Steady: a calmer trading app. A UX case study on fixing the worst moments in Indian trading apps, with a working prototype.">
+<meta property="og:title" content="Steady · UX case study">
+<meta property="og:description" content="Research into Groww, Kite and Dhan user complaints, and a working app that fixes outages, order status, hidden charges and F&O risk.">
+<meta property="og:image" content="https://vinaygopi77.github.io/Steady-Trading-/case-study/home.jpg">
+<meta name="theme-color" content="#0A0C11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, precise, product-grade · IDEA a trading terminal's calm night mode
+   PICTURE real app screens on dark ground · COLOUR ink #0A0C11, surface, one indigo, gain/loss only for data
+   TYPE Inter, 4 sizes · LAYOUT single column 1080px, phones as the hero, stacks on mobile */
+:root{--bg:#0A0C11;--surface:#12151D;--raised:#1A1E29;--line:#232836;--text:#F3F5F9;--t2:#A9B1C1;--t3:#8A93A6;--acc:#5363F0;--acc-t:#97A2FF;--acc-s:rgba(110,124,255,.14);--up:#2CD08E;--down:#FF6E63;--warn:#F6CD7F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--acc-t)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.band{padding:clamp(56px,8vw,104px) 0}
+.band+.band{border-top:1px solid var(--line)}
+.eyebrow{font:600 13px/1.4 Inter,sans-serif;color:var(--acc-t);margin:0 0 12px}
+h1{font:800 clamp(36px,6vw,56px)/1.05 Inter,sans-serif;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+h2{font:700 clamp(28px,4vw,40px)/1.12 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
+h3{font:600 18px/1.35 Inter,sans-serif;margin:0 0 6px}
+p{margin:0}
+.lead{font-size:clamp(17px,2vw,19px);color:var(--t2);max-width:640px}
+.muted{color:var(--t2)}.small{font-size:14px;color:var(--t3)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:16px}
+.btn-p{background:var(--acc);color:#fff}.btn-g{border:1px solid var(--line);color:var(--text)}
+.phone{border-radius:34px;padding:8px;background:#15171D;box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 1px #262A35}
+.phone img{display:block;width:100%;height:auto;border-radius:27px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:clamp(48px,7vw,88px)}
+.hero-phones{position:relative;height:560px}
+.hero-phones .phone{position:absolute;width:250px}
+.hero-phones .p1{left:0;top:40px;transform:rotate(-4deg)}
+.hero-phones .p2{right:0;top:0;transform:rotate(3deg);width:262px}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.meta b{display:block;font-size:15px;font-weight:600;color:var(--text)}
+.meta span{font-size:12px;color:var(--t3)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero-phones{height:440px;max-width:430px;width:100%;margin:0 auto}.hero-phones .phone{width:200px}.hero-phones .p2{width:212px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="wrap hero">
+  <div>
+    <p class="eyebrow">UX case study · Fintech · December 2026</p>
+    <h1>Steady: fixing the worst moments in Indian trading apps</h1>
+    <p class="lead">Users rarely leave a trading app over a missing feature. They leave when it fails at market open and they can’t see what happened to their money. I researched those moments across Groww, Zerodha Kite and Dhan, then designed and built a working app that fixes them.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px">
+      <a class="btn btn-p" href="../">Open the live app →</a>
+      <a class="btn btn-g" href="https://github.com/vinaygopi77/Steady-Trading-">Code &amp; design system</a>
+    </div>
+    <div class="meta">
+      <div><span>Role</span><b>UI/UX designer</b></div>
+      <div><span>Scope</span><b>Research → build</b></div>
+      <div><span>Versions</span><b>v1 → v2</b></div>
+      <div><span>Stack</span><b>React · Vite</b></div>
+    </div>
+  </div>
+  <div class="hero-phones" aria-hidden="true">
+    <div class="phone p1"><img src="home.jpg" alt=""></div>
+    <div class="phone p2"><img src="option.jpg" alt=""></div>
+  </div>
+</header>
+
+<style>
+.probs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.probs .n{font:700 13px/1 Inter;color:var(--down);margin-bottom:14px;display:block}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.stat b{display:block;font:800 clamp(28px,4vw,36px)/1.1 Inter;letter-spacing:-.02em}
+@media(max-width:820px){.probs{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{grid-template-columns:1fr}}
+@media(max-width:480px){.probs{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <p class="eyebrow">01 · Research</p>
+  <h2>Four problems, reported again and again</h2>
+  <p class="lead">15 problems logged from app-store and Trustpilot reviews, trader forums, outage reports and SEBI data, then grouped by affinity mapping. These four carried the highest severity.</p>
+  <div class="probs">
+    <div class="card"><span class="n">01</span><h3>It breaks at the peak</h3><p class="muted small">Blank holdings, failed exits and logouts at 9:15 and on expiry day, with no word on what still works.</p></div>
+    <div class="card"><span class="n">02</span><h3>“Did my order go through?”</h3><p class="muted small">Orders filled but not shown, money blocked with nothing to show for it.</p></div>
+    <div class="card"><span class="n">03</span><h3>Charges arrive later</h3><p class="muted small">“₹0 brokerage”, then STT, stamp duty, fees, GST and DP charges on the contract note.</p></div>
+    <div class="card"><span class="n">04</span><h3>F&amp;O looks like a jackpot</h3><p class="muted small">Big % swings up front; the possible loss and time decay stay hidden.</p></div>
+  </div>
+  <div class="stat">
+    <div class="card"><b>4.67 cr</b><span class="small">active NSE clients, Oct 2026</span></div>
+    <div class="card"><b>~59%</b><span class="small">of them on Groww, Angel One and Zerodha</span></div>
+    <div class="card"><b style="color:var(--down)">~9 in 10</b><span class="small">individual F&amp;O traders lost money in FY26 (SEBI)</span></div>
+  </div>
+</div></section>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;margin-top:32px;font-size:15px}
+.cmp th{text-align:left;font:600 13px/1.4 Inter;color:var(--t3);padding:0 16px 12px;border-bottom:1px solid var(--line)}
+.cmp td{padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td:first-child{font-weight:600;width:22%}
+.cmp td:nth-child(2){color:var(--t2);width:36%}
+.cmp .tick{color:var(--up);font-weight:700;margin-right:6px}
+@media(max-width:700px){.cmp thead{display:none}.cmp tr{display:grid;padding:14px 0;border-bottom:1px solid var(--line)}.cmp td{border:0;padding:4px 0;width:auto!important}.cmp td:nth-child(2)::before{content:"Users report: ";color:var(--t3)}}
+</style>
+<section class="band"><div class="wrap">
+  <p class="eyebrow">02 · What’s different</p>
+  <h2>Steady vs the problems users report in the top apps</h2>
+  <p class="lead">Steady isn’t a broker. It shows how each of these moments could work, and every fix could ship inside an existing app.</p>
+  <table class="cmp">
+    <thead><tr><th>Moment</th><th>What users report (Groww, Kite, Dhan)</th><th>What Steady does</th></tr></thead>
+    <tbody>
+      <tr><td>Market-open outage</td><td>Spinners, blank screens, exits that fail silently</td><td><span class="tick">✓</span>Live status pill and an outage mode that says what’s delayed and keeps Exit working</td></tr>
+      <tr><td>After you tap Buy</td><td>A status word, then waiting and guessing</td><td><span class="tick">✓</span>Step-by-step tracker: placed → funds checked → at NSE → filled, with times and the exchange ID</td></tr>
+      <tr><td>Cost of a trade</td><td>Charges discovered on the contract note</td><td><span class="tick">✓</span>STT, stamp duty, fees, GST and DP charge, live, before the Buy or Sell button</td></tr>
+      <tr><td>Buying an option</td><td>% swings and premium, not the downside</td><td><span class="tick">✓</span>Max loss, breakeven, payoff, time decay and share of funds; confirm above your own limit</td></tr>
+      <tr><td>Protecting yourself</td><td>Losing streaks on expiry day</td><td><span class="tick">✓</span>Daily loss limit, cool-off after 3 losses, expiry-day reminder</td></tr>
+      <tr><td>Home screen</td><td>Promotions above your own money, two rows of tabs</td><td><span class="tick">✓</span>Portfolio and holdings first, four tabs, no ads on trading screens</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<style>
+.ba{display:grid;grid-template-columns:minmax(0,300px) minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;margin-top:36px}
+.ba figure{margin:0}.ba figcaption{font:600 13px/1.4 Inter;margin-top:14px;text-align:center}
+.ba ul{margin:0;padding-left:20px;color:var(--t2)}.ba li{margin:0 0 10px}
+@media(max-width:820px){.ba{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ba .notes{grid-column:1/-1}}
+</style>
+<section class="band"><div class="wrap">
+  <p class="eyebrow">03 · Before → after</p>
+  <h2>v1 proved the idea. v2 made it a product.</h2>
+  <div class="ba">
+    <figure><div class="phone"><img src="v1-option.jpg" alt="Version 1: a static, light option ticket"></div><figcaption class="small">v1 · first static concept</figcaption></figure>
+    <figure><div class="phone"><img src="option.jpg" alt="Version 2 option ticket with max loss, breakeven, payoff and confirmation"></div><figcaption style="color:var(--acc-t)">v2 · rebuilt on a design system</figcaption></figure>
+    <div class="notes">
+      <h3>What changed in v2</h3>
+      <ul>
+        <li><b style="color:var(--text)">One type scale:</b> Inter, 34/24/18/15/13/11, line heights on a 4-pt grid, fixed-width digits so prices don’t jiggle.</li>
+        <li><b style="color:var(--text)">Colour with rules:</b> 60-30-10, one indigo accent for actions; gain and loss matched in brightness, always with ▲▼.</li>
+        <li><b style="color:var(--text)">Checked contrast:</b> every text colour passes WCAG AA in dark and light, enforced on every deploy.</li>
+        <li><b style="color:var(--text)">Feels live:</b> price flashes, screen transitions, draggable sheets, a real sell flow, SIPs and price alerts that fire live.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.scale p{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:6px 0}
+.scale span{font-size:12px;color:var(--t3)}
+.sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.sw i{display:block;height:44px;border-radius:10px;border:1px solid var(--line)}
+.sw small{display:block;font-size:11px;color:var(--t3);margin-top:4px}
+.sp{display:flex;align-items:flex-end;gap:8px;margin-top:12px;height:56px}
+.sp i{display:block;width:100%;background:var(--acc-s);border:1px solid var(--acc);border-radius:4px}
+@media(max-width:820px){.sys{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <p class="eyebrow">04 · Design system</p>
+  <h2>Typography, colour and spacing, defined once</h2>
+  <p class="lead">One token file drives both themes. Change a colour and every screen updates. The same system is packaged to reuse in other products.</p>
+  <div class="sys">
+    <div class="card scale">
+      <h3>Type</h3>
+      <p><b style="font-size:34px;line-height:40px;letter-spacing:-.02em">₹3,03,596</b><span>Hero 34/40</span></p>
+      <p><b style="font-size:24px">Positions</b><span>Title 24/32</span></p>
+      <p><b style="font-size:18px;font-weight:600">Before you buy</b><span>Headline 18/24</span></p>
+      <p><span style="font-size:15px;color:var(--text)">Order value</span><span>Body 15/22</span></p>
+      <p><span style="font-size:13px;color:var(--t2)">40 shares · avg ₹1,402</span><span>Label 13/18</span></p>
+    </div>
+    <div class="card">
+      <h3>Colour · 60-30-10</h3>
+      <div class="sw">
+        <div><i style="background:#0A0C11"></i><small>Background</small></div>
+        <div><i style="background:#12151D"></i><small>Surface</small></div>
+        <div><i style="background:#1A1E29"></i><small>Raised</small></div>
+        <div><i style="background:#5363F0"></i><small>Accent</small></div>
+        <div><i style="background:#2CD08E"></i><small>▲ Gain</small></div>
+        <div><i style="background:#FF6E63"></i><small>▼ Loss</small></div>
+        <div><i style="background:#F2B84B"></i><small>Warning</small></div>
+        <div><i style="background:#F4F5F9"></i><small>Light bg</small></div>
+      </div>
+      <p class="small" style="margin-top:12px">40 text pairs checked · all ≥ 4.5:1</p>
+    </div>
+    <div class="card">
+      <h3>Spacing · 4-pt grid</h3>
+      <div class="sp"><i style="height:4px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:24px"></i><i style="height:32px"></i><i style="height:40px"></i><i style="height:48px"></i></div>
+      <p class="small" style="margin-top:12px">Screen edge 20 · card padding 16 · related 8 · sections 24–32 · touch targets ≥ 44</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 24px;margin:32px -20px 0;scrollbar-width:thin}
+.gal figure{flex:0 0 220px;scroll-snap-align:start;margin:0}
+.gal figcaption{font-size:14px;color:var(--t2);margin-top:12px;text-align:center}
+</style>
+<section class="band"><div class="wrap">
+  <p class="eyebrow">05 · Screens</p>
+  <h2>Every screen works in the live app</h2>
+  <div class="gal" tabindex="0" aria-label="App screens, scroll sideways">
+    <figure><div class="phone"><img src="home.jpg" alt="Home with portfolio and live status"></div><figcaption>Home · live status</figcaption></figure>
+    <figure><div class="phone"><img src="buy.jpg" alt="Buy screen with itemised charges"></div><figcaption>Charges before Buy</figcaption></figure>
+    <figure><div class="phone"><img src="order.jpg" alt="Order tracker with every step filled"></div><figcaption>Order tracker</figcaption></figure>
+    <figure><div class="phone"><img src="option.jpg" alt="Option risk ticket"></div><figcaption>Risk-first options</figcaption></figure>
+    <figure><div class="phone"><img src="outage.jpg" alt="Positions in outage mode"></div><figcaption>Outage mode</figcaption></figure>
+    <figure><div class="phone"><img src="watchlist.jpg" alt="Watchlist with live prices"></div><figcaption>Live watchlist</figcaption></figure>
+    <figure><div class="phone"><img src="home-light.jpg" alt="Home in light theme"></div><figcaption>Light theme</figcaption></figure>
+    <figure><div class="phone"><img src="health-light.jpg" alt="Trading health with limits"></div><figcaption>Trading health</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:32px}
+.end ol{margin:0;padding-left:20px;color:var(--t2)}.end li{margin-bottom:8px}
+@media(max-width:820px){.end{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap">
+  <p class="eyebrow">06 · What’s next</p>
+  <h2>How I’d take it forward</h2>
+  <div class="end">
+    <div class="card"><h3>Measure</h3><ol><li>“Order status” support tickets ↓</li><li>Repeat taps and restarts during incidents ↓</li><li>Surprise-charge complaints ↓</li><li>F&amp;O users with a loss limit, 90-day retention ↑</li></ol></div>
+    <div class="card"><h3>Validate and ship</h3><ol><li>Interview 5–6 active traders</li><li>Usability-test the prototype</li><li>Turn the system into shared components</li><li>Ship the order tracker first: highest pain, lowest risk</li></ol></div>
+  </div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:40px">
+    <a class="btn btn-p" href="../">Try the live app →</a>
+    <a class="btn btn-g" href="https://github.com/vinaygopi77/Steady-Trading-">View the code</a>
+  </div>
+  <p class="small" style="margin-top:32px">Prototype with simulated market data; nothing connects to a real broker. Research from public app reviews, trader forums, news reports on outages, NSE client data and SEBI’s FY26 F&amp;O study.</p>
+</div></section>
+</body>
+</html>
